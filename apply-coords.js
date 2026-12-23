@@ -240,10 +240,9 @@ const exportMap = {
   },
 
   'ov-schools': (c) => {
-    ejs = ejs.replace(/let schoolX = \d+/, `let schoolX = ${c.left}`);
     ejs = ejs.replace(
-      /ctx\.fillRect\(schoolX, \d+, school\.dimW, \d+\)/,
-      `ctx.fillRect(schoolX, ${c.top}, school.dimW, ${c.height})`
+      /ctx\.drawImage\(renderSchools\(state\.schools\), \d+, \d+, \d+, \d+\)/,
+      `ctx.drawImage(renderSchools(state.schools), ${c.left}, ${c.top}, ${c.width}, ${c.height})`
     );
   },
 

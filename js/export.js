@@ -215,15 +215,8 @@ const Exporter = (() => {
       wrapText(ctx, state.coupling, 1382, 342, 465, 34, parseFloat(getComputedStyle(document.getElementById("ov-coupling")).height) - 4);
     }
 
-    // 16. Schools - dim unselected (개별 너비 적용)
-    let schoolX = 727;
-    SCHOOL_DATA.forEach(school => {
-      if (!state.schools.includes(school.id)) {
-        ctx.fillStyle = 'rgba(232, 246, 255, 0.75)';
-        ctx.fillRect(schoolX, 547, school.dimW, 89);
-      }
-      schoolX += school.dimW;
-    });
+    // 16. Schools
+    ctx.drawImage(renderSchools(state.schools), 711, 544, 1145, 88);
 
     // 17. Club
     if (state.club) {
@@ -370,5 +363,30 @@ const Exporter = (() => {
   }
   const fontsReady = ensureFonts();
 
-  return { exportPNG };
+  // 템플릿에 인쇄된 로고 위에 미선택 학원의 디머만 겹친다.
+  function renderSchools(selected) {
+    const canvas = document.createElement('canvas');
+    canvas.width = SCHOOL_DATA.reduce((sum, school) => sum + school.dimW, 0);
+    canvas.height = 88;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = 'rgba(232, 246, 255, 0.75)';
+    let x = 0;
+    for (const school of SCHOOL_DATA) {
+      if (!selected.includes(school.id)) ctx.fillRect(x, 0, school.dimW, canvas.height);
+      x += school.dimW;
+    }
+    // 아비도스 로고 왼쪽 위의 EX 배지 그림자는 그대로 둔다.
+    ctx.clearRect(0, 0, 36, 10);
+    return canvas;
+  }
+
+  let previewKey;
+  function previewSchools(selected) {
+    const key = selected.join(',');
+    if (key === previewKey) return;
+    previewKey = key;
+    document.getElementById('ov-schools').replaceChildren(renderSchools(selected));
+  }
+
+  return { exportPNG, previewSchools };
 })();

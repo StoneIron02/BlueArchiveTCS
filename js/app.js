@@ -409,17 +409,7 @@ const App = (() => {
     // Coupling
     document.getElementById('ov-coupling').textContent = state.coupling;
 
-    // Schools - show dimmer overlays on unselected
-    // This is handled in the card via CSS overlays on the template
-    const schoolsContainer = document.getElementById('ov-schools');
-    schoolsContainer.innerHTML = '';
-    SCHOOL_DATA.forEach(school => {
-      const div = document.createElement('div');
-      div.className = 'school-dimmer';
-      div.style.width = school.dimW + 'px';
-      if (state.schools.includes(school.id)) div.classList.add('active');
-      schoolsContainer.appendChild(div);
-    });
+    Exporter.previewSchools(state.schools);
 
     // Club
     document.getElementById('ov-club').textContent = state.club;

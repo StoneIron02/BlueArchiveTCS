@@ -624,22 +624,14 @@ textarea {
 
 /* --- 선호 학원 --- */
 #ov-schools {
-  left: 727px; top: 547px;
-  width: 1120px; height: 89px;
-  display: flex;
-  align-items: center;
+  left: 711px; top: 544px;
+  width: 1145px; height: 88px;
   overflow: hidden;
 }
 
-#ov-schools .school-dimmer {
+#ov-schools canvas {
+  width: 100%;
   height: 100%;
-  background: rgba(232, 246, 255, 0.75);
-  transition: opacity 0.2s;
-  flex-shrink: 0;
-}
-
-#ov-schools .school-dimmer.active {
-  background: transparent;
 }
 
 /* --- 선호 동아리 --- */

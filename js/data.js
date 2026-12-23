@@ -443,18 +443,19 @@ const CHARACTER_DATA = {
 
 // 학원 데이터 (dimW: 디밍 영역 너비px, 템플릿 로고 간격 기준 측정값)
 const SCHOOL_DATA = [
-  { id: "abydos", name: "아비도스", file: "abydos.png", dimW: 99 },
-  { id: "gehenna", name: "게헨나", file: "gehenna.png", dimW: 77 },
-  { id: "millennium", name: "밀레니엄", file: "millennium.png", dimW: 89 },
-  { id: "trinity", name: "트리니티", file: "trinity.png", dimW: 97 },
-  { id: "hyakkiyako", name: "백귀야행", file: "hyakkiyako.png", dimW: 110 },
-  { id: "shanhaijing", name: "산해경", file: "shanhaijing.png", dimW: 91 },
-  { id: "redwinter", name: "붉은겨울", file: "redwinter.png", dimW: 104 },
-  { id: "valkyrie", name: "발키리", file: "valkyrie.png", dimW: 78 },
-  { id: "srt", name: "SRT", file: "srt.png", dimW: 95 },
-  { id: "arius", name: "아리우스", file: "arius.png", dimW: 87 },
-  { id: "highlander", name: "하이랜더", file: "highlander.png", dimW: 92 },
-  { id: "wildhunt", name: "와일드헌트", file: "wildhunt.png", dimW: 101 }
+  { id: "abydos", name: "아비도스", file: "abydos.png", dimW: 92 },
+  { id: "gehenna", name: "게헨나", file: "gehenna.png", dimW: 72 },
+  { id: "millennium", name: "밀레니엄", file: "millennium.png", dimW: 85 },
+  { id: "trinity", name: "트리니티", file: "trinity.png", dimW: 92 },
+  { id: "hyakkiyako", name: "백귀야행", file: "hyakkiyako.png", dimW: 104 },
+  { id: "shanhaijing", name: "산해경", file: "shanhaijing.png", dimW: 87 },
+  { id: "redwinter", name: "붉은겨울", file: "redwinter.png", dimW: 96 },
+  { id: "valkyrie", name: "발키리", file: "valkyrie.png", dimW: 72 },
+  { id: "srt", name: "SRT", file: "srt.png", dimW: 82 },
+  { id: "arius", name: "아리우스", file: "arius.png", dimW: 88 },
+  { id: "highlander", name: "하이랜더", file: "highlander.png", dimW: 88 },
+  { id: "wildhunt", name: "와일드헌트", file: "wildhunt.png", dimW: 103 },
+  { id: "odyssey", name: "오디세이아", file: "odyssey.png", dimW: 84 }
 ];
 
 // 캐릭터 파일 목록 생성 (Student만, NPC 제외, _Small 제외)
