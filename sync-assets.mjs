@@ -121,6 +121,7 @@ async function syncDir({ src, dst, label, shouldInclude, rename }) {
 // ── 01_Character → CharacterPortrait ──────────────────────────────
 function includeChar(name) {
   if (name.endsWith('.meta')) return false;
+  if (name.toLowerCase().startsWith('characteradaptation_choosebtn_')) return false;
   if (name.startsWith('NPC_Portrait_')) {
     if (!isNpcAllowed(name)) return false;
   }

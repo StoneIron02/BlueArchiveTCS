@@ -176,6 +176,7 @@ for f in "$SRC_CHAR"/*; do
 
   # .meta 제외
   [[ "$name" == *.meta ]] && continue
+  [[ "${name,,}" == characteradaptation_choosebtn_* ]] && continue
   # NPC는 허용 목록에 있을 때만 포함
   if [[ "$name" == NPC_Portrait_* ]]; then
     if ! is_npc_allowed "$name"; then
